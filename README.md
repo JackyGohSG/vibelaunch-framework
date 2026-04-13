@@ -1,5 +1,8 @@
 # VibeLaunch Framework
 
+[![CI](https://github.com/JackyGohSG/vibelaunch-framework/workflows/CI/badge.svg)](https://github.com/JackyGohSG/vibelaunch-framework/actions/workflows/ci.yml)
+[![Deploy Docs](https://github.com/JackyGohSG/vibelaunch-framework/workflows/Deploy%20Docs/badge.svg)](https://github.com/JackyGohSG/vibelaunch-framework/actions/workflows/deploy.yml)
+
 Ship vibe-coded apps safely.
 
 VibeLaunch Framework is an open-source, plain-English guide for getting an app from idea to live production safely. It is built for solo builders, indie hackers, AI-assisted developers, vibe coders, and non-expert developers who want a practical path to launch without drowning in platform jargon.
@@ -9,6 +12,15 @@ This repo is also an audit standard for AI agents. You can point an agent at thi
 > Check my project against VibeLaunch Framework and tell me what I am missing before launch.
 
 The agent layer is designed so the user does not need to fill out a separate project profile first.
+
+Live docs: https://jackygohsg.github.io/vibelaunch-framework/
+
+## Start in 60 seconds
+
+- New here? Start with [S1. Start here](docs/index.md).
+- Want the shortest route? Use [S2. Quick start](docs/quick-start.md).
+- Already partway through? Jump to [S5. What you already have](docs/start/what-you-already-have.md).
+- Want an agent audit? Use [agent/prompts/audit-project.md](agent/prompts/audit-project.md).
 
 ## What this project is
 
@@ -78,6 +90,8 @@ If you want the shortest sensible route, start here:
 8. [D2. Set up Cloudflare](docs/domain/cloudflare-setup.md)
 9. [D3. Point your domain to your app](docs/domain/point-domain-to-app.md)
 10. [R8. Launch checklist](docs/production/launch-checklist.md)
+
+If your app is already live but feels fragile, skip the normal path and start with [B12. App already online but messy](docs/branches/app-already-online-but-messy.md).
 
 ## Agent audit layer
 

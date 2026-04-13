@@ -35,6 +35,14 @@ Pick the closest checkpoint:
 
 If none of those fit, start with [F1. Put your code on GitHub](../foundations/github-repo.md).
 
+Use this reality check if you are unsure:
+
+- “I have GitHub” means the current working project is actually pushed.
+- “I run it locally” means a fresh setup works from documented steps.
+- “I have a server” means you can log in, know what runs there, and can deploy to it.
+- “I have a domain” means you can change DNS records yourself.
+- “It is online” means the real app works, not just a half-working demo URL.
+
 ## Recommended default
 
 Be strict about the word “have”.
@@ -54,7 +62,7 @@ Only count it as done if:
 
 ## Next step
 
-Choose the checkpoint that matches your current state.
+Choose the checkpoint that matches your current state. If two of them apply, pick the later one only if you are truly confident the earlier work is stable.
 
 ## Related pages
 

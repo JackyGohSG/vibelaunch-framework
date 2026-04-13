@@ -33,9 +33,28 @@ Start with the missing-risk basics:
 
 Then fix the biggest real gaps first, not the prettiest ones.
 
+If you are not sure what “biggest real gaps” means, use this order:
+
+1. secrets that might be exposed
+2. backups you are not sure you can restore
+3. no logs or no clear way to see production failures
+4. no rollback path
+5. admin or dangerous routes that are too open
+6. domain and HTTPS problems that make the app look broken
+
+This page is for cleanup, not shame. A lot of real apps reach this stage.
+
 ## Recommended default
 
 Stabilize before optimizing.
+
+For most messy live apps, the best first week looks like this:
+
+- day 1: secrets, backups, logs
+- day 2: rollback, monitoring, error visibility
+- day 3: auth and admin protection
+- day 4: deploy cleanup and documentation
+- day 5: only then start polishing product rough edges
 
 ## Common mistakes
 
@@ -45,7 +64,7 @@ Stabilize before optimizing.
 
 ## Next step
 
-Go to [R8. Launch checklist](../production/launch-checklist.md).
+Go to [R8. Launch checklist](../production/launch-checklist.md) and mark each item as found, likely missing, or could not verify.
 
 ## Related pages
 

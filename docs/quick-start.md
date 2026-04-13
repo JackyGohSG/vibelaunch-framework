@@ -36,6 +36,13 @@ Follow this default route:
 6. Put a real domain in front of it with [D2. Set up Cloudflare](domain/cloudflare-setup.md) and [D3. Point your domain to your app](domain/point-domain-to-app.md).
 7. Check the basics before launch in [R8. Launch checklist](production/launch-checklist.md).
 
+If you want the fastest route by situation:
+
+- starting from scratch: begin at [S4. Choose your path](start/choose-your-path.md)
+- already have code in GitHub: jump to [B1. Already have GitHub](branches/already-have-github.md)
+- already running locally: jump to [B2. Already running locally](branches/already-running-locally.md)
+- already online but nervous: jump to [B12. App already online but messy](branches/app-already-online-but-messy.md)
+
 If you hit a wall:
 
 - app works locally but not online: [T1. App works locally but not online](troubleshooting/works-locally-not-online.md)
@@ -60,7 +67,7 @@ If you do not know which path to take, start with [P2. SaaS web app path](paths/
 
 ## Next step
 
-Go to [S4. Choose your path](start/choose-your-path.md).
+Go to [S4. Choose your path](start/choose-your-path.md), or jump to [S5. What you already have](start/what-you-already-have.md) if you are not starting from zero.
 
 ## Related pages
 
@@ -70,4 +77,4 @@ Go to [S4. Choose your path](start/choose-your-path.md).
 
 ## Advanced notes
 
-If you are already online but the setup feels shaky, skip ahead to [B12. App already online but messy](branches/app-already-online-but-messy.md).
+If you are using this repo inside an agent workflow, this page is the fastest human-readable summary of the default launch path.
