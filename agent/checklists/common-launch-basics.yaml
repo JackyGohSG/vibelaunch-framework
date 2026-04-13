@@ -1,0 +1,196 @@
+checklist_id: common-launch-basics
+title: Common launch basics
+applies_to:
+  - simple-website
+  - saas
+  - ai-app
+  - internal-tool
+  - api-backend
+version: 1
+items:
+  - id: source-control
+    title: Source code lives in a real repository
+    applies_to:
+      - simple-website
+      - saas
+      - ai-app
+      - internal-tool
+      - api-backend
+    severity: high
+    description: The project should have a clear source of truth in version control.
+    what_to_look_for:
+      - git repository indicators
+      - README with setup steps
+      - hosted repository references
+    example_evidence:
+      - .git
+      - README.md
+      - GitHub remote references in docs
+    report_if_missing: No clear repository source of truth found.
+  - id: local-run
+    title: Project has a documented local run path
+    applies_to:
+      - simple-website
+      - saas
+      - ai-app
+      - internal-tool
+      - api-backend
+    severity: medium
+    description: Builders should be able to run the project locally before shipping it.
+    what_to_look_for:
+      - README local setup section
+      - start scripts
+      - Docker compose or equivalent
+    example_evidence:
+      - package.json scripts
+      - docker-compose.yml
+      - docs/local setup section
+    report_if_missing: No clear local run instructions found.
+  - id: env-docs
+    title: Environment settings are documented
+    applies_to:
+      - saas
+      - ai-app
+      - internal-tool
+      - api-backend
+    severity: high
+    description: Required environment values should be documented and kept out of the code.
+    what_to_look_for:
+      - .env.example
+      - setup docs for environment variables
+      - provider environment references
+    example_evidence:
+      - .env.example
+      - docs/foundations/environment variables section
+      - deployment docs
+    report_if_missing: No clear environment settings documentation found.
+  - id: deploy-path
+    title: There is a documented deploy path
+    applies_to:
+      - simple-website
+      - saas
+      - ai-app
+      - internal-tool
+      - api-backend
+    severity: high
+    description: The team should know how the app gets from source code to production.
+    what_to_look_for:
+      - CI workflow
+      - deploy script
+      - platform config
+      - deploy docs
+    example_evidence:
+      - .github/workflows/
+      - render.yaml
+      - fly.toml
+      - deployment docs
+    report_if_missing: No clear deploy path found.
+  - id: domain-https
+    title: Domain and HTTPS plan exists
+    applies_to:
+      - simple-website
+      - saas
+      - ai-app
+      - internal-tool
+    severity: medium
+    description: User-facing apps should have a clear custom domain and secure loading plan.
+    what_to_look_for:
+      - custom domain docs
+      - DNS references
+      - HTTPS or TLS notes
+    example_evidence:
+      - docs/domain/
+      - platform config for custom domains
+      - reverse proxy config
+    report_if_missing: No clear domain or HTTPS plan found.
+  - id: backups
+    title: Important production data has a backup plan
+    applies_to:
+      - saas
+      - ai-app
+      - internal-tool
+      - api-backend
+    severity: critical
+    description: Data that matters should be recoverable after mistakes or outages.
+    what_to_look_for:
+      - backup documentation
+      - database backup setup
+      - restore notes
+    example_evidence:
+      - docs/production/backups.md
+      - provider backup settings docs
+      - backup scripts
+    report_if_missing: No clear backup plan found for important production data.
+  - id: secrets
+    title: Secrets are handled outside the codebase
+    applies_to:
+      - saas
+      - ai-app
+      - internal-tool
+      - api-backend
+    severity: critical
+    description: Real credentials should not be committed to the repository.
+    what_to_look_for:
+      - .env.example without real values
+      - secret manager docs
+      - environment variable usage in deployment config
+    example_evidence:
+      - .env.example
+      - hosting platform environment settings docs
+      - CI secret references
+    report_if_missing: No clear safe secret-handling pattern found.
+  - id: logs
+    title: Logs are available for production debugging
+    applies_to:
+      - saas
+      - ai-app
+      - internal-tool
+      - api-backend
+    severity: high
+    description: The team should know where to inspect failures after launch.
+    what_to_look_for:
+      - logging setup
+      - provider log references
+      - operational docs
+    example_evidence:
+      - logging libraries
+      - docs/production/logs.md
+      - host dashboards documented in docs
+    report_if_missing: No clear production logging path found.
+  - id: rollback
+    title: The team has a rollback path
+    applies_to:
+      - simple-website
+      - saas
+      - ai-app
+      - internal-tool
+      - api-backend
+    severity: high
+    description: A bad deploy should have a known recovery path.
+    what_to_look_for:
+      - rollback docs
+      - deploy history support
+      - infrastructure notes about previous versions
+    example_evidence:
+      - docs/production/rollback.md
+      - platform rollback docs
+      - release process docs
+    report_if_missing: No clear rollback path found.
+  - id: launch-checklist
+    title: A final pre-launch review exists
+    applies_to:
+      - simple-website
+      - saas
+      - ai-app
+      - internal-tool
+      - api-backend
+    severity: medium
+    description: Launch readiness should be reviewed as a group of checks, not as separate guesses.
+    what_to_look_for:
+      - launch checklist docs
+      - go-live checklist
+      - release checklist
+    example_evidence:
+      - docs/production/launch-checklist.md
+      - release docs
+    report_if_missing: No clear pre-launch checklist found.

@@ -1,0 +1,124 @@
+checklist_id: saas-launch
+title: SaaS web app launch checks
+applies_to:
+  - saas
+version: 1
+items:
+  - id: auth
+    title: Login or account handling is clearly implemented
+    applies_to:
+      - saas
+    severity: critical
+    description: Apps with users should have a real auth path and account handling strategy.
+    what_to_look_for:
+      - auth libraries
+      - sign-in routes
+      - session handling
+      - account docs
+    example_evidence:
+      - auth package usage
+      - login routes
+      - auth provider config
+    report_if_missing: No clear login or account handling setup found.
+  - id: admin-protection
+    title: Admin or staff-only routes are protected
+    applies_to:
+      - saas
+    severity: high
+    description: Powerful routes should not rely on front-end hiding alone.
+    what_to_look_for:
+      - authorization checks
+      - admin middleware
+      - role checks
+    example_evidence:
+      - middleware files
+      - role-based route guards
+      - admin docs
+    report_if_missing: No clear protection found for admin or staff-only paths.
+  - id: validation
+    title: Server-side input validation exists
+    applies_to:
+      - saas
+    severity: high
+    description: User input should be checked on the server to reduce bad data and abuse.
+    what_to_look_for:
+      - validation libraries
+      - schema checks
+      - request guards
+    example_evidence:
+      - zod or joi schemas
+      - validation middleware
+      - API route checks
+    report_if_missing: No clear server-side input validation found.
+  - id: database-plan
+    title: Database usage is documented enough to operate safely
+    applies_to:
+      - saas
+    severity: critical
+    description: A SaaS app usually depends on production data that must be preserved and understood.
+    what_to_look_for:
+      - database configuration
+      - migration tooling
+      - hosted database docs
+    example_evidence:
+      - prisma or migration config
+      - provider setup docs
+      - schema docs
+    report_if_missing: No clear database operating plan found.
+  - id: error-tracking
+    title: Production errors are captured somewhere
+    applies_to:
+      - saas
+    severity: medium
+    description: Production issues should be visible without requiring users to explain them first.
+    what_to_look_for:
+      - error tracking SDK
+      - logging pipeline
+      - monitoring docs
+    example_evidence:
+      - Sentry config
+      - provider error dashboards documented
+    report_if_missing: No clear production error tracking setup found.
+  - id: abuse-protection
+    title: Public routes have some abuse protection
+    applies_to:
+      - saas
+    severity: medium
+    description: Signup, login, contact, and expensive routes should not be fully open to abuse.
+    what_to_look_for:
+      - rate limiting
+      - bot protection
+      - abuse control middleware
+    example_evidence:
+      - rate limit packages
+      - provider WAF config docs
+    report_if_missing: No clear abuse protection found for public routes.
+  - id: billing-handling
+    title: Payment or billing flows are accounted for when present
+    applies_to:
+      - saas
+    severity: high
+    description: If the SaaS app handles billing, the billing paths should be testable and documented.
+    what_to_look_for:
+      - payment provider SDKs
+      - webhook handlers
+      - billing docs
+    example_evidence:
+      - Stripe config
+      - billing webhook routes
+      - subscription docs
+    report_if_missing: Billing appears to exist, but no clear operating path or webhook handling was found.
+  - id: support-path
+    title: There is a basic way to handle production user issues
+    applies_to:
+      - saas
+    severity: low
+    description: Users need at least one clear contact or support path when the app fails.
+    what_to_look_for:
+      - support email
+      - help docs
+      - issue reporting route
+    example_evidence:
+      - README support section
+      - app footer contact link
+    report_if_missing: No clear user support path found for production issues.

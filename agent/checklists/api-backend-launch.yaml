@@ -1,0 +1,62 @@
+checklist_id: api-backend-launch
+title: API and backend launch checks
+applies_to:
+  - api-backend
+version: 1
+items:
+  - id: auth-or-access
+    title: API access is protected appropriately
+    applies_to:
+      - api-backend
+    severity: critical
+    description: Public or partner-facing APIs need clear access rules.
+    what_to_look_for:
+      - auth middleware
+      - API keys
+      - token validation
+    example_evidence:
+      - auth guards
+      - API gateway config
+    report_if_missing: No clear API access protection found.
+  - id: request-validation
+    title: Requests are validated server-side
+    applies_to:
+      - api-backend
+    severity: high
+    description: APIs should not trust incoming payloads blindly.
+    what_to_look_for:
+      - schema validation
+      - request middleware
+      - input guards
+    example_evidence:
+      - schema files
+      - validation middleware
+    report_if_missing: No clear server-side request validation found.
+  - id: health-checks
+    title: Service health can be checked
+    applies_to:
+      - api-backend
+    severity: medium
+    description: A backend service should expose some way to tell if it is alive.
+    what_to_look_for:
+      - health route
+      - readiness checks
+      - uptime docs
+    example_evidence:
+      - /health route
+      - uptime monitor config
+    report_if_missing: No clear health-check path found.
+  - id: api-logs
+    title: Failures are visible in logs or monitoring
+    applies_to:
+      - api-backend
+    severity: high
+    description: API failures should be diagnosable after launch.
+    what_to_look_for:
+      - structured logging
+      - request IDs
+      - error tracking
+    example_evidence:
+      - logger config
+      - monitoring docs
+    report_if_missing: No clear production diagnostics path found for the API.

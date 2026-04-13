@@ -1,0 +1,129 @@
+checklist_id: ai-app-launch
+title: AI app launch checks
+applies_to:
+  - ai-app
+version: 1
+items:
+  - id: model-credentials
+    title: Model and provider credentials are handled safely
+    applies_to:
+      - ai-app
+    severity: critical
+    description: AI provider keys should not be exposed in code or client-side paths.
+    what_to_look_for:
+      - server-side key usage
+      - environment variables
+      - absence of real keys in client code
+    example_evidence:
+      - .env.example
+      - server-side provider wrappers
+      - hosting environment docs
+    report_if_missing: No clear safe handling found for AI provider credentials.
+  - id: cost-controls
+    title: The app has some control over runaway usage or cost
+    applies_to:
+      - ai-app
+    severity: critical
+    description: AI apps should have some limit on expensive or abusive usage.
+    what_to_look_for:
+      - request limits
+      - usage quotas
+      - token or file size limits
+    example_evidence:
+      - rate limit middleware
+      - pricing or quota docs
+      - validation around prompt size
+    report_if_missing: No clear AI usage or cost controls found.
+  - id: fallback-behavior
+    title: Failure behavior is considered when the model is slow or unavailable
+    applies_to:
+      - ai-app
+    severity: high
+    description: The app should not fail silently when the model provider has problems.
+    what_to_look_for:
+      - timeout handling
+      - retries
+      - fallback responses
+      - user-facing error handling
+    example_evidence:
+      - provider wrapper code
+      - retry logic
+      - user error states
+    report_if_missing: No clear fallback or failure-handling path found for model problems.
+  - id: unsafe-output-handling
+    title: The app considers bad, empty, or unsafe model output
+    applies_to:
+      - ai-app
+    severity: high
+    description: Model output can be wrong, empty, or harmful and should not be trusted blindly.
+    what_to_look_for:
+      - output moderation
+      - post-processing
+      - guardrails
+      - user-facing warnings or review paths
+    example_evidence:
+      - moderation calls
+      - schema validation on model output
+      - content review checks
+    report_if_missing: No clear handling found for bad or unsafe model output.
+  - id: prompt-and-request-logging
+    title: AI failures are debuggable without exposing more data than needed
+    applies_to:
+      - ai-app
+    severity: medium
+    description: The team should have enough logging to debug AI failures without casually leaking sensitive user data.
+    what_to_look_for:
+      - request IDs
+      - structured logs
+      - redaction behavior
+      - AI error tracking
+    example_evidence:
+      - logger setup
+      - tracing or request logging
+      - observability docs
+    report_if_missing: No clear safe logging path found for AI request failures.
+  - id: upload-controls
+    title: File or document input paths are constrained when present
+    applies_to:
+      - ai-app
+    severity: high
+    description: AI apps that accept files should validate type, size, and storage handling.
+    what_to_look_for:
+      - file size checks
+      - MIME validation
+      - upload storage docs
+    example_evidence:
+      - upload middleware
+      - storage integration docs
+      - validation code
+    report_if_missing: AI-related file input appears to exist, but no clear controls were found.
+  - id: background-work
+    title: Long-running AI work is handled outside the main request when needed
+    applies_to:
+      - ai-app
+    severity: medium
+    description: AI processing that takes a while should not always happen in a fragile request path.
+    what_to_look_for:
+      - queue or worker setup
+      - async job docs
+      - progress polling or callback flow
+    example_evidence:
+      - background worker code
+      - queue config
+      - job processing docs
+    report_if_missing: No clear background-job strategy found for long-running AI work.
+  - id: provider-dependence
+    title: The app is aware of provider-specific failure and quota risk
+    applies_to:
+      - ai-app
+    severity: medium
+    description: AI apps are often more dependent on provider health and quotas than standard apps.
+    what_to_look_for:
+      - quota handling
+      - provider health notes
+      - fallback provider or graceful failure docs
+    example_evidence:
+      - provider wrapper abstractions
+      - quota-related logic
+      - runbook docs
+    report_if_missing: No clear evidence found that provider limits or outages were considered.

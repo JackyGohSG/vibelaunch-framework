@@ -1,0 +1,90 @@
+:root {
+  --ifm-color-primary: #0f766e;
+  --ifm-color-primary-dark: #0d675f;
+  --ifm-color-primary-darker: #0c6059;
+  --ifm-color-primary-darkest: #094f49;
+  --ifm-color-primary-light: #11857d;
+  --ifm-color-primary-lighter: #128c84;
+  --ifm-color-primary-lightest: #16a394;
+  --ifm-background-color: #f7f4eb;
+  --ifm-background-surface-color: #fffdf8;
+  --ifm-font-family-base: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --ifm-heading-font-family: Georgia, 'Times New Roman', serif;
+  --ifm-code-font-size: 93%;
+  --ifm-navbar-background-color: rgba(255, 253, 248, 0.92);
+  --ifm-navbar-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
+  --ifm-footer-background-color: #efe7d4;
+  --ifm-link-decoration: underline;
+  --ifm-menu-color-active: #0b5f58;
+  --ifm-toc-border-color: rgba(15, 118, 110, 0.18);
+  --ifm-global-radius: 14px;
+  --docusaurus-highlighted-code-line-bg: rgba(15, 118, 110, 0.08);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #6dd3c6;
+  --ifm-color-primary-dark: #4ecabd;
+  --ifm-color-primary-darker: #3dc6b7;
+  --ifm-color-primary-darkest: #2aa59a;
+  --ifm-color-primary-light: #8cdcd2;
+  --ifm-color-primary-lighter: #9ae0d7;
+  --ifm-color-primary-lightest: #b8e9e2;
+  --ifm-background-color: #172120;
+  --ifm-background-surface-color: #1e2a28;
+  --ifm-navbar-background-color: rgba(23, 33, 32, 0.92);
+  --ifm-footer-background-color: #121918;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at top right, rgba(255, 210, 120, 0.18), transparent 26%),
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 22%);
+}
+
+.navbar {
+  backdrop-filter: blur(14px);
+}
+
+.navbar__title {
+  font-family: var(--ifm-heading-font-family);
+  letter-spacing: 0.02em;
+}
+
+.theme-doc-sidebar-container {
+  border-right: 1px solid rgba(15, 118, 110, 0.12);
+}
+
+.theme-doc-markdown > h1:first-child {
+  font-size: clamp(2.25rem, 4vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.theme-doc-markdown h2 {
+  margin-top: 2.5rem;
+}
+
+.theme-doc-markdown blockquote {
+  border-left: 4px solid var(--ifm-color-primary);
+  background: rgba(15, 118, 110, 0.06);
+  border-radius: 0 12px 12px 0;
+}
+
+.theme-doc-markdown table {
+  display: table;
+  width: 100%;
+}
+
+.pagination-nav__label,
+.menu__link,
+.table-of-contents__link {
+  text-decoration: none;
+}
+
+.footer {
+  border-top: 1px solid rgba(15, 118, 110, 0.12);
+}

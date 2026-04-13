@@ -1,0 +1,62 @@
+checklist_id: internal-tool-launch
+title: Internal tool launch checks
+applies_to:
+  - internal-tool
+version: 1
+items:
+  - id: access-control
+    title: Access is limited to the intended team or users
+    applies_to:
+      - internal-tool
+    severity: critical
+    description: Internal tools should not be casually accessible to the public internet.
+    what_to_look_for:
+      - auth or network restrictions
+      - role checks
+      - access docs
+    example_evidence:
+      - auth middleware
+      - VPN or allowlist docs
+    report_if_missing: No clear internal access control found.
+  - id: admin-actions
+    title: Powerful actions are protected and understandable
+    applies_to:
+      - internal-tool
+    severity: high
+    description: Internal tools often change production data or trigger sensitive workflows.
+    what_to_look_for:
+      - admin route protection
+      - confirmation steps
+      - action logs
+    example_evidence:
+      - admin middleware
+      - audit log docs
+    report_if_missing: No clear protection found around sensitive internal actions.
+  - id: backup-awareness
+    title: Data touched by the tool has a backup story
+    applies_to:
+      - internal-tool
+    severity: high
+    description: Internal does not mean safe to lose.
+    what_to_look_for:
+      - backup docs
+      - restore notes
+      - database ownership docs
+    example_evidence:
+      - backup scripts
+      - docs/production/backups.md
+    report_if_missing: No clear backup coverage found for internal tool data.
+  - id: operator-docs
+    title: The team knows how to run and recover the tool
+    applies_to:
+      - internal-tool
+    severity: medium
+    description: One person should not be the only operating manual.
+    what_to_look_for:
+      - runbook docs
+      - setup notes
+      - recovery steps
+    example_evidence:
+      - README operations section
+      - internal docs
+    report_if_missing: No clear operator documentation found for the internal tool.

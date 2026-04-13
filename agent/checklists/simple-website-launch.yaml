@@ -1,0 +1,63 @@
+checklist_id: simple-website-launch
+title: Simple website launch checks
+applies_to:
+  - simple-website
+version: 1
+items:
+  - id: static-hosting-fit
+    title: Hosting choice fits a simple website
+    applies_to:
+      - simple-website
+    severity: medium
+    description: A simple site should not require a much more complex hosting setup than necessary.
+    what_to_look_for:
+      - static hosting config
+      - simple build output
+      - lightweight deploy path
+    example_evidence:
+      - netlify.toml
+      - vercel.json
+      - static site build docs
+    report_if_missing: No clear simple hosting path found.
+  - id: custom-domain
+    title: Custom domain setup is documented or configured
+    applies_to:
+      - simple-website
+    severity: medium
+    description: Public sites should have a clear plan for the user-facing domain.
+    what_to_look_for:
+      - domain docs
+      - provider domain config
+      - DNS references
+    example_evidence:
+      - docs/domain/
+      - platform custom domain settings docs
+    report_if_missing: No clear custom domain setup found.
+  - id: contact-path
+    title: Contact or form paths are protected from abuse
+    applies_to:
+      - simple-website
+    severity: medium
+    description: Even small public sites need protection for forms or inbox-triggering routes.
+    what_to_look_for:
+      - CAPTCHA or abuse controls
+      - rate limits
+      - serverless form protections
+    example_evidence:
+      - form handler config
+      - abuse protection docs
+    report_if_missing: No clear protection found for public form or contact routes.
+  - id: update-path
+    title: Site updates can be published repeatably
+    applies_to:
+      - simple-website
+    severity: low
+    description: The builder should know how content changes go live.
+    what_to_look_for:
+      - deploy workflow
+      - content update docs
+      - build pipeline
+    example_evidence:
+      - .github/workflows/
+      - hosting provider build settings
+    report_if_missing: No repeatable update path found for the site.
